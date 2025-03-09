@@ -1,7 +1,8 @@
 <h1>USF DineSmart</h1>
 
 <% if user_signed_in? %>
-  <h2>Welcome, <%= current_user.email %></h2>
+  <h2>Welcome, <%= current_user.name %></h2>
+  <p><%= link_to "Go to Profile", profile_path %></p>
   <%= link_to 'Sign out', destroy_user_session_path, data: { turbo_method: :delete } %>
 <% else %>
   <%= link_to 'Sign in', new_user_session_path %>
