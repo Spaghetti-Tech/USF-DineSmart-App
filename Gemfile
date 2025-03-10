@@ -63,3 +63,5 @@ group :test do
 end
 
 gem "devise", "~> 4.9.2"
+gem "devise-two-factor", "~> 6.1"
+gem "rqrcode"

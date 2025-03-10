@@ -30,6 +30,19 @@
     <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
   </div>
 
+  
+  <% if resource.otp_required_for_login %>
+    <div class="field" style="margin: 1em">
+      <i>Enter OTP to disable Two Factor Authentication</i><br />
+      <%= f.text_field :otp_attempt %>
+    </div>
+  <% else %>
+    <div class="field" style="margin: 1em">
+      <i>Enable OTP?</i><br />
+      <%= link_to "Enable 2FA", enable_otp_show_qr_path %>
+    </div>
+  <% end %>
+
   <div class="field">
     <%= f.label :current_password %> <i>(confirm your changes)</i><br />
     <%= f.password_field :current_password, autocomplete: "current-password" %>
@@ -38,6 +51,8 @@
   <div class="actions">
     <%= f.submit "Update" %>
   </div>
+
+  
 <% end %>
 
-<%= link_to "Back", :back %>
+<p><%= link_to "Back to Home", root_path %></p>
