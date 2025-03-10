@@ -16,6 +16,8 @@ Devise.setup do |config|
   # by default. You can change it below and use your own secret key.
   # config.secret_key = '0c9c450377ab536f40079037a6d9314c421f35c93900486def1f47c943660f94a0d6d794026c2e551e65fbb845f94026e8c92d3ed67fb4a59185665057ac223f'
 
+  config.navigational_formats = ['*/*', :html, :turbo_stream]
+
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
   # config.parent_controller = 'DeviseController'
