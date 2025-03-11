@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "users/show"
   devise_for :users
   get "pages/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -15,4 +16,6 @@ Rails.application.routes.draw do
   # root "posts#index"
   root "pages#index"
   get "pages/index"
+  # User profile route
+  get 'profile', to: 'users#show', as: 'profile'
 end
