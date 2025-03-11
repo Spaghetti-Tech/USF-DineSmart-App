@@ -1,6 +1,4 @@
 Rails.application.routes.draw do
-  root "pages#index"
-  get "pages/index"
 
   get "users/show"
   devise_for :users, controllers: {
@@ -31,6 +29,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  root "pages#index"
+  get "pages/index"
 
   # User profile route
   get 'profile', to: 'users#show', as: 'profile'
