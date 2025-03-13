@@ -24,7 +24,6 @@ Devise.setup do |config|
     ]
     jwt.revocation_strategies = %i[jti]
   end
-
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
   # confirmation, reset password and unlock tokens in the database.
