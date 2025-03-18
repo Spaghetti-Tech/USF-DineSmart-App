@@ -1,6 +1,6 @@
 class ApplicationController < ActionController::API
   before_action :authenticate_user!, except: [:signup, :login] # Require authentication for most actions
-  skip_before_action :verify_authenticity_token # 🔥 This fixes the 403 Forbidden issue
+  # skip_before_action :verify_authenticity_token # 🔥 This fixes the 403 Forbidden issue
 
   def authenticate_user!
     token = request.headers['Authorization']
