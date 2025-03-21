@@ -65,9 +65,11 @@ end
 gem "devise", "~> 4.9.2"
 gem "devise-two-factor", "~> 6.1"
 gem "rqrcode"
+
 gem 'devise-jwt'
 
 gem "jwt", "~> 2.10"
 gem "httparty"
 gem "nokogiri"
 gem "csv"
+

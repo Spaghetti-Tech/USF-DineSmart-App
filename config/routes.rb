@@ -15,15 +15,6 @@ Rails.application.routes.draw do
   get 'users/otp', to: 'users#show_otp', as: 'user_otp'
   post 'users/otp', to: 'users#verify_otp', as: 'verify_user_otp' 
   post 'verify_otp', to: 'users/sessions#verify_otp'
-  
-  namespace :api do
-    namespace :v1 do
-      post 'signup', to: 'users#signup'
-      post 'login', to: 'sessions#create'
-      delete 'logout', to: 'sessions#destroy'
-      get 'profile', to: 'users#show'  # Requires authentication
-    end
-  end
 
   get "pages/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

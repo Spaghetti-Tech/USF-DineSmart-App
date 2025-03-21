@@ -13,18 +13,6 @@ Devise.setup do |config|
     manager.default_strategies(:scope => :user).unshift :two_factor_authenticatable, :password_authenticatable
   end
 
-  # config.jwt do |jwt|
-  #  jwt.secret = Rails.application.credentials.secret_key_base
-  #  jwt.expiration_time = 24.hours.to_i
-  #  jwt.dispatch_requests = [
-  #    ['POST', %r{^/api/v1/login$}]
-  #  ]
-  #  jwt.revocation_requests = [
-  #    ['DELETE', %r{^/api/v1/logout$}]
-  #  ]
-  #  jwt.revocation_strategies = %i[jti]
-  # end
-
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
   # confirmation, reset password and unlock tokens in the database.
@@ -161,7 +149,7 @@ Devise.setup do |config|
   # without confirming their account.
   # Default is 0.days, meaning the user cannot access the website without
   # confirming their account.
-  config.allow_unconfirmed_access_for = 2.days
+  # config.allow_unconfirmed_access_for = 2.days
 
   # A period that the user is allowed to confirm their account before their
   # token becomes invalid. For example, if set to 3.days, the user can confirm
