@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_18_195110) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_20_205729) do
   create_table "meals", force: :cascade do |t|
     t.string "names"
     t.text "description"
@@ -21,6 +21,70 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_195110) do
     t.float "rating"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "menu_items", force: :cascade do |t|
+    t.string "product_id"
+    t.string "marketing_name"
+    t.text "description"
+    t.decimal "price"
+    t.integer "calories"
+    t.text "ingredients"
+    t.string "category"
+    t.string "image_url"
+    t.integer "menu_id", null: false
+    t.integer "period_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "is_gluten_free"
+    t.boolean "is_vegan"
+    t.boolean "is_vegetarian"
+    t.index ["menu_id"], name: "index_menu_items_on_menu_id"
+    t.index ["period_id"], name: "index_menu_items_on_period_id"
+  end
+
+  create_table "menu_periods", force: :cascade do |t|
+    t.string "period_id"
+    t.string "name"
+    t.boolean "is_active"
+    t.integer "menu_id", null: false
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["menu_id"], name: "index_menu_periods_on_menu_id"
+  end
+
+  create_table "menu_products", force: :cascade do |t|
+    t.string "product_id"
+    t.string "marketing_name"
+    t.text "description"
+    t.string "image_url"
+    t.decimal "price"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "menu_period_id"
+    t.integer "menu_id"
+  end
+
+  create_table "menus", force: :cascade do |t|
+    t.string "menu_id"
+    t.string "name"
+    t.string "location_id"
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "nutrition_facts", force: :cascade do |t|
+    t.string "name"
+    t.string "value"
+    t.string "unit"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "menu_product_id", null: false
+    t.index ["menu_product_id"], name: "index_nutrition_facts_on_menu_product_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -39,4 +103,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_195110) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "menu_items", "menus"
+  add_foreign_key "menu_items", "periods"
+  add_foreign_key "menu_periods", "menus"
+  add_foreign_key "nutrition_facts", "menu_products"
 end

@@ -17,6 +17,9 @@ module Usfdinesmart
     config.autoload_lib(ignore: %w[assets tasks])
     config.action_controller.default_protect_from_forgery = false
 
+    config.autoload_paths << Rails.root.join('lib')
+
+
     # Configuration for the application, engines, and railties goes here.
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
