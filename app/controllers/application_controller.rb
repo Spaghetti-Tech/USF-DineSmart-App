@@ -1,20 +1,13 @@
-class ApplicationController < ActionController::API
-  before_action :authenticate_user!, except: [:signup, :login] # Require authentication for most actions
-  skip_before_action :verify_authenticity_token # 🔥 This fixes the 403 Forbidden issue
+class ApplicationController < ActionController::Base
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  allow_browser versions: :modern
 
-  def authenticate_user!
-    token = request.headers['Authorization']
-    decoded_token = JsonWebToken.decode(token)
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
-    if decoded_token
-      @current_user = User.find_by(id: decoded_token[:user_id])
-    else
-      render json: { error: 'Unauthorized' }, status: :unauthorized
-    end
-  end
+  protected
 
-  def current_user
-    @current_user
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
   end
 end
-
