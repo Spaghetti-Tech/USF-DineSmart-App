@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_20_205729) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_21_171342) do
   create_table "meals", force: :cascade do |t|
-    t.string "names"
+    t.string "name"
     t.text "description"
     t.decimal "price", precision: 8, scale: 2
     t.integer "calories"
@@ -21,6 +21,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_20_205729) do
     t.float "rating"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "serving_size"
+    t.integer "calories_from_fat"
+    t.float "total_fat"
+    t.float "saturated_fat"
+    t.float "trans_fat"
+    t.integer "cholesterol"
+    t.integer "sodium"
+    t.integer "carbohydrates"
+    t.float "fiber"
+    t.float "sugars"
+    t.float "protein"
   end
 
   create_table "menu_items", force: :cascade do |t|
@@ -93,13 +104,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_20_205729) do
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
+    t.datetime "confirmation_sent_at"
+    t.string "unconfirmed_email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name"
     t.string "otp_secret"
     t.integer "consumed_timestep"
     t.boolean "otp_required_for_login"
-    t.string "jti"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end

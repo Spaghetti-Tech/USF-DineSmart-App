@@ -72,4 +72,4 @@ gem "jwt", "~> 2.10"
 gem "httparty"
 gem "nokogiri"
 gem "csv"
-
+gem 'pdf-reader'

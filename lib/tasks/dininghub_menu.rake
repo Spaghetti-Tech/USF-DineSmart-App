@@ -76,7 +76,7 @@ namespace :menu do # group related tasks under the menu namespace
 
             #  Ensure Product Exists Before Using It
             product_record = MenuProduct.find_or_initialize_by(product_id: product["Product"]["ProductId"])
-            menu_period = MenuProduct.find_by(menu_period_id: product["PeriodId"].to_s)
+            menu_period = MenuPeriod.find_by(period_id: product["PeriodId"].to_s)
             # Debug missing fields
             # if product["Product"]["ProductId"].nil? || product["Product"]["MarketingName"].nil?
             #     puts " ERROR: Missing required product data!"
@@ -90,7 +90,7 @@ namespace :menu do # group related tasks under the menu namespace
             product_record.image_url = product["Product"]["ImageUrl"]
             product_record.price = product["Product"]["CurrentPrice"]
             product_record.menu_id = menu.id
-            product_record.menu_period_id = product["PeriodId"].to_s
+            product_record.menu_period_id = menu_period.period_id
             # puts " Assigning menu_period_id: #{menu_period.id} to #{product["Product"]["MarketingName"]}"
 
             puts "Processing product: #{product["Product"]["MarketingName"] || "Unnamed Product"}"
