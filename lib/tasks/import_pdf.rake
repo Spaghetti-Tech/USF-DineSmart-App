@@ -1,3 +1,12 @@
+#-----------------------------------------------------------------------------------------
+# script to parse the PDF file from Bento Sushi restaurant and load the data to database
+# to run the scipt, do command:
+# rails import:meals_from_pdf
+# schema for this database is Meal
+# to check database, open rails console (rails c)
+# type in Meal.all
+#-----------------------------------------------------------------------------------------
+
 require 'pdf/reader'
 
 namespace :import do

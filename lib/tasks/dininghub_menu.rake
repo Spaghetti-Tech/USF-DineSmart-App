@@ -1,3 +1,12 @@
+#-------------------------------------------------------------------------------------------
+# script to fetch data from API from Dining Hub restaurant and load the data to database  
+# to run the script, do command:                                                          
+# rails menu:fetch_today                                                                  
+# to check database, open rails console (command: rails c)                                
+# type in MenuProducts.all                                                                
+# schema for this database includes: Menu, MenuPeriod, MenuProducts                       
+#------------------------------------------------------------------------------------------
+
 namespace :menu do # group related tasks under the menu namespace
     desc "Fetch today's menu from CampusDish API and save to database" # description of the task
     task fetch_today: :environment do # define task fetch_today, ensuring it runs wihtin the Rails environment(so models can be used)
