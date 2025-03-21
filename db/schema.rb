@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_21_171342) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -76,6 +76,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_171342) do
     t.datetime "updated_at", null: false
     t.integer "menu_period_id"
     t.integer "menu_id"
+    t.string "restaurant_name"
   end
 
   create_table "menus", force: :cascade do |t|

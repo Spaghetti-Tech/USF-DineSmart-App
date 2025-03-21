@@ -91,6 +91,7 @@ namespace :menu do # group related tasks under the menu namespace
             product_record.price = product["Product"]["CurrentPrice"]
             product_record.menu_id = menu.id
             product_record.menu_period_id = menu_period.period_id
+            product_record.restaurant_name = "Dining Hub"
             # puts " Assigning menu_period_id: #{menu_period.id} to #{product["Product"]["MarketingName"]}"
 
             puts "Processing product: #{product["Product"]["MarketingName"] || "Unnamed Product"}"
