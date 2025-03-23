@@ -133,11 +133,11 @@ namespace :menu do # group related tasks under the menu namespace
             end
               
             # Store allergens 
-            if product["Product"]["Allergens"].present?
-                product["Product"]["Allergens"].each do |allergen|
-                  menu_item.allergens.find_or_initialize_by(name: allergen["Name"])
-                end
-            end
+            # if product["Product"]["Allergens"].present?
+            #     product["Product"]["Allergens"].each do |allergen|
+            #       menu_item.allergens.find_or_initialize_by(name: allergen["Name"])
+            #     end
+            # end
         end
   
         puts " Today's menu imported successfully!"
