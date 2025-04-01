@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "filtered_meals/index"
 
   get "users/show"
   devise_for :users, controllers: {
