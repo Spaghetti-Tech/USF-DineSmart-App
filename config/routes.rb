@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  get "filtered_meals/index"
+  
 
   get "users/show"
   devise_for :users, controllers: {
@@ -36,4 +36,8 @@ Rails.application.routes.draw do
 
   # User profile route
   get 'profile', to: 'users#show', as: 'profile'
+
+  # meal filter route.
+  get "filtered_meals/index"
+  get "filtered_meals", to: "filtered_meals#index"
 end
