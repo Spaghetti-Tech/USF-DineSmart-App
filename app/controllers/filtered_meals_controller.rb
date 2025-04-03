@@ -5,7 +5,7 @@ class FilteredMealsController < ApplicationController
         name: meal.name,
         description: meal.description,
         price: meal.price,
-        #rating: meal.rating,  # actual column in `meals`
+        # rating: meal.rating,  # actual column in `meals`
         restaurant_name: meal.restaurant_name,
         calories: meal.calories,
         protein: meal.protein,
@@ -17,18 +17,19 @@ class FilteredMealsController < ApplicationController
     # MenuProduct data: nutrition extracted from nutrition_facts
     @menu_products = MenuProduct.includes(:nutrition_facts).all.map do |product|
       nutrition = product.nutrition_facts.each_with_object({}) do |fact, hash|
-        case fact.name.downcase
+        case fact.name.strip.downcase
         when "calories" then hash[:calories] = fact.value.to_f
         when "protein" then hash[:protein] = fact.value.to_f
         when "sodium" then hash[:sodium] = fact.value.to_f
         end
       end
+      puts "Nutrition Facts for #{product.marketing_name}: #{nutrition}"
 
       {
         name: product.marketing_name,
         description: product.description,
         price: product.price,
-        #rating: product.average_rating,  # actual column in `menu_products`
+        # rating: product.average_rating,  # actual column in `menu_products`
         restaurant_name: product.restaurant_name,
         calories: nutrition[:calories],
         protein: nutrition[:protein],
