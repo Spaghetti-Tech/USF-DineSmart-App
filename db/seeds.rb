@@ -8,13 +8,13 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-user = User.first!
+user = User.second!
 
 ((5..10).to_a.sample).times do
     Review.create!({
         content: Faker::Lorem.paragraph(sentence_count: 10),
         rating: (1..5).to_a.sample,
-        menu_product: MenuProduct.first!,
+        menu_product: MenuProduct.second!,
         user: user
     })
 end
