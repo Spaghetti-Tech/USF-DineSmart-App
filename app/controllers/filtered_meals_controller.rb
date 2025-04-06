@@ -5,7 +5,7 @@ class FilteredMealsController < ApplicationController
         name: meal.name,
         description: meal.description,
         price: meal.price,
-        # rating: meal.rating,  # actual column in `meals`
+        rating: meal.rating,  # actual column in `meals`
         restaurant_name: meal.restaurant_name,
         calories: meal.calories,
         protein: meal.protein,
@@ -29,7 +29,7 @@ class FilteredMealsController < ApplicationController
         name: product.marketing_name,
         description: product.description,
         price: product.price,
-        # rating: product.average_rating,  # actual column in `menu_products`
+        rating: product.average_rating,  # actual column in `menu_products`
         restaurant_name: product.restaurant_name,
         calories: nutrition[:calories],
         protein: nutrition[:protein],
@@ -53,13 +53,13 @@ class FilteredMealsController < ApplicationController
       combined.select! { |item| item[:price].to_f <= params[:max_price].to_f }
     end
 
-    # if params[:min_rating].present?
-    #   combined.select! { |item| item[:rating].to_f >= params[:min_rating].to_f }
-    # end
+    if params[:min_rating].present?
+      combined.select! { |item| item[:rating].to_f >= params[:min_rating].to_f }
+    end
 
-    # if params[:max_rating].present?
-    #   combined.select! { |item| item[:rating].to_f <= params[:max_rating].to_f }
-    # end
+    if params[:max_rating].present?
+      combined.select! { |item| item[:rating].to_f <= params[:max_rating].to_f }
+    end
 
     if params[:min_calories].present?
       combined.select! { |item| item[:calories].to_f >= params[:min_calories].to_f }
