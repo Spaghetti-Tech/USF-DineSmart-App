@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
+
+ActiveRecord::Schema[8.0].define(version: 2025_03_26_234745) do
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -95,7 +96,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
     t.string "otp_secret"
     t.integer "consumed_timestep"
     t.boolean "otp_required_for_login"
-    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
