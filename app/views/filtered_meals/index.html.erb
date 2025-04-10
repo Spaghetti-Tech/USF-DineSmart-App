@@ -1,0 +1,83 @@
+<div>
+  <h1 class="font-bold text-4xl">Meal's Filter</h1>
+
+  <%= form_with url: filtered_meals_path, method: :get, local: true do %>
+
+    <div>
+      <%= label_tag :restaurant_name, "Restaurant Name:" %>
+      <%= text_field_tag :restaurant_name, params[:restaurant_name] %>
+    </div>
+
+    <div>
+      <%= label_tag :min_price, "Min Price:" %>
+      <%= number_field_tag :min_price, params[:min_price] %>
+    </div>
+    <div>
+      <%= label_tag :max_price, "Max Price:" %>
+      <%= number_field_tag :max_price, params[:max_price] %>
+    </div>
+
+    <div>
+      <%= label_tag :min_rating, "Min Rating:" %>
+      <%= number_field_tag :min_rating, params[:min_rating], step: 0.1 %>
+    </div>
+    <div>
+      <%= label_tag :max_rating, "Max Rating:" %>
+      <%= number_field_tag :max_rating, params[:max_rating], step: 0.1 %>
+    </div>
+
+    <div>
+      <%= label_tag :min_calories, "Min Calories:" %>
+      <%= number_field_tag :min_calories, params[:min_calories] %>
+    </div>
+    <div>
+      <%= label_tag :max_calories, "Max Calories:" %>
+      <%= number_field_tag :max_calories, params[:max_calories] %>
+    </div> 
+    
+    <div>
+      <%= label_tag :min_protein, "Min Protein (g):" %>
+      <%= number_field_tag :min_protein, params[:min_protein], step: 0.1 %>
+    </div>   
+    <div>
+      <%= label_tag :max_protein, "Max Protein (g):" %>
+      <%= number_field_tag :max_protein, params[:max_protein], step: 0.1 %>
+    </div> 
+    
+    <div>
+      <%= label_tag :min_sodium, "Min Sodium (mg):" %>
+      <%= number_field_tag :min_sodium, params[:min_sodium] %>
+    </div>
+    <div>
+      <%= label_tag :max_sodium, "Max Sodium (mg):" %>
+      <%= number_field_tag :max_sodium, params[:max_sodium] %>
+    </div>    
+    
+
+    <%= submit_tag "Filter Meals" %>
+
+    <div class="mt-6">
+      <%= link_to "Back to Home", root_path, class: "text-blue-500 underline hover:text-blue-700" %>
+    </div>
+
+  <% end %>
+
+  <hr>
+  <% @filtered_meals.each do |meal| %>
+    <div style="margin-bottom: 20px;">
+      <h3><%= meal[:name] %></h3>
+      <p><strong>Restaurant:</strong> <%= meal[:restaurant_name] %></p>
+      <p><strong>Price:</strong> $<%= meal[:price] %></p>
+      <p><strong>Rating:</strong> <%= meal[:rating] %></p>
+      <p><%= meal[:description] %></p>
+      <p><strong>Calories:</strong> <%= meal[:calories] %> kcal</p>
+      <p><strong>Protein:</strong> <%= meal[:protein] %> g</p>
+      <p><strong>Sodium:</strong> <%= meal[:sodium] %> mg</p>      
+    </div>
+  <% end %>
+
+
+
+
+
+</div>
