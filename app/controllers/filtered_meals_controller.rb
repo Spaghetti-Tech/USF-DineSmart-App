@@ -9,8 +9,8 @@ class FilteredMealsController < ApplicationController
         restaurant_name: meal.restaurant_name,
         calories: meal.calories,
         protein: meal.protein,
-        sodium: meal.sodium,        
-        source: 'Meal'
+        sodium: meal.sodium,
+        source: "Meal"
       }
     end
 
@@ -34,7 +34,7 @@ class FilteredMealsController < ApplicationController
         calories: nutrition[:calories],
         protein: nutrition[:protein],
         sodium: nutrition[:sodium],        
-        source: 'MenuProduct'
+        source: "MenuProduct"
       }
     end 
 
