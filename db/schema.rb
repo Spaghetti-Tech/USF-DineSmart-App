@@ -11,6 +11,7 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
+
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
