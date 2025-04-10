@@ -1,0 +1,12 @@
+<div class="bg-white">
+<p><%= link_to "Back to Home", root_path %></p>
+
+<h1> <%= @menuproduct.marketing_name %> </h1>
+
+<!-- Display more meal info here -->
+
+<%= link_to 'Add Review', new_menu_product_review_path(@menuproduct) %>
+
+<!-- Reviews -->
+<%= render :partial => 'menu_products/reviews', :locals => {:menu_product => @menuproduct} %>
+</div>

@@ -40,4 +40,9 @@ Rails.application.routes.draw do
   # meal filter route.
   get "filtered_meals/index"
   get "filtered_meals", to: "filtered_meals#index"
+
+  # Menu product route
+  resources :menu_products, only: [:show] do
+    resources :reviews, only: [:new, :create]
+  end
 end
