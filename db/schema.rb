@@ -10,7 +10,6 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -32,26 +31,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
     t.float "fiber"
     t.float "sugars"
     t.float "protein"
-  end
-
-  create_table "menu_items", force: :cascade do |t|
-    t.string "product_id"
-    t.string "marketing_name"
-    t.text "description"
-    t.decimal "price"
-    t.integer "calories"
-    t.text "ingredients"
-    t.string "category"
-    t.string "image_url"
-    t.integer "menu_id", null: false
-    t.integer "period_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "is_gluten_free"
-    t.boolean "is_vegan"
-    t.boolean "is_vegetarian"
-    t.index ["menu_id"], name: "index_menu_items_on_menu_id"
-    t.index ["period_id"], name: "index_menu_items_on_period_id"
   end
 
   create_table "menu_periods", force: :cascade do |t|
@@ -77,6 +56,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
     t.integer "menu_period_id"
     t.integer "menu_id"
     t.string "restaurant_name"
+    t.integer "reviews_count"
+    t.decimal "average_rating"
   end
 
   create_table "menus", force: :cascade do |t|
@@ -99,6 +80,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
     t.index ["menu_product_id"], name: "index_nutrition_facts_on_menu_product_id"
   end
 
+  create_table "reviews", force: :cascade do |t|
+    t.string "content"
+    t.integer "rating"
+    t.integer "user_id", null: false
+    t.integer "menu_product_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["menu_product_id"], name: "index_reviews_on_menu_product_id"
+    t.index ["user_id"], name: "index_reviews_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -115,13 +107,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_21_184300) do
     t.string "otp_secret"
     t.integer "consumed_timestep"
     t.boolean "otp_required_for_login"
-    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "menu_items", "menus"
-  add_foreign_key "menu_items", "periods"
   add_foreign_key "menu_periods", "menus"
   add_foreign_key "nutrition_facts", "menu_products"
+  add_foreign_key "reviews", "menu_products"
+  add_foreign_key "reviews", "users"
 end
