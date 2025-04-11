@@ -1,15 +1,128 @@
-<h2>Scan the QR Code to Enable Two Factor Authentication</h2>
-<div>
-  <%= raw RQRCode::QRCode.new(current_user.otp_provisioning_uri(current_user.email, issuer: "Devise-Two-Factor-Demo"),
-                              :svg,
-                              :level => :l,
-                              :unit => 2).as_svg %>
-</div>
-<%= form_tag(enable_otp_verify_path, method: :post) do %>
-  <div>
-    <label for="otp_attempt">Enter OTP</label>
-    <%= text_field_tag :otp_attempt %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enable Two-Factor Authentication</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #FFF6D6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .otp-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .otp-container h2 {
+      color: #006747;
+      margin-bottom: 24px;
+      font-size: 20px;
+    }
+
+    .qr-code {
+      margin: 24px auto;
+      display: inline-block;
+    }
+
+    .field {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background-color: #F6E9B2;
+      font-size: 14px;
+    }
+
+    .actions input[type="submit"] {
+      background-color: #006747;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .actions input[type="submit"]:hover {
+      background-color: #004f2d;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #006747;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="otp-container">
+    <h2>Scan the QR Code to Enable Two-Factor Authentication</h2>
+
+    <div class="qr-code">
+      <%= raw RQRCode::QRCode.new(
+        current_user.otp_provisioning_uri(current_user.email, issuer: "Devise-Two-Factor-Demo"),
+        :svg,
+        :level => :l,
+        :unit => 2
+      ).as_svg %>
+    </div>
+
+    <%= form_tag(enable_otp_verify_path, method: :post) do %>
+      <div class="field">
+        <label for="otp_attempt">Enter OTP</label>
+        <%= text_field_tag :otp_attempt, nil, placeholder: "Enter the code from your app" %>
+      </div>
+      <div class="actions">
+        <%= submit_tag "Verify and Enable" %>
+      </div>
+    <% end %>
+
+    <%= link_to "← Back to Account Settings", edit_user_registration_path, class: "back-link" %>
   </div>
-  <%= submit_tag "Verify and Enable" %>
-<% end %>
-<%= link_to "Back", edit_user_registration_path %>
+</body>
+</html>
