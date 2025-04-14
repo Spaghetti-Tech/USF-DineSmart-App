@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_31_223409) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
+
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -32,27 +33,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_223409) do
     t.float "fiber"
     t.float "sugars"
     t.float "protein"
-  end
-
-  create_table "menu_items", force: :cascade do |t|
-    t.string "product_id"
-    t.string "marketing_name"
-    t.text "description"
-    t.decimal "price"
-    t.integer "calories"
-    t.text "ingredients"
-    t.string "category"
-    t.string "image_url"
-    t.string "period" #
-    t.integer "menu_id", null: false
-    t.integer "period_id"#, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "is_gluten_free"
-    t.boolean "is_vegan"
-    t.boolean "is_vegetarian"
-    t.index ["menu_id"], name: "index_menu_items_on_menu_id"
-    t.index ["period_id"], name: "index_menu_items_on_period_id"
   end
 
   create_table "menu_periods", force: :cascade do |t|
@@ -135,7 +115,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_223409) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  
   add_foreign_key "menu_periods", "menus"
   add_foreign_key "nutrition_facts", "menu_products"
   add_foreign_key "reviews", "menu_products"
