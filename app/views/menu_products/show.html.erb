@@ -1,9 +1,13 @@
 <div class="bg-white">
 <p><%= link_to "Back to Home", root_path %></p>
 
-<h1> <%= @menuproduct.marketing_name %> </h1>
+<div>
+<img src=https://www.usforacle.com/wp-content/uploads/sites/2/2022/01/USF-11-1320x880.jpg>
+<h1 class="text-2xl font-bold tracking-tight text-gray-900"> <%= @menuproduct.marketing_name %> </h1>
+<p> <%= @menuproduct.description %> </p>
 
-<!-- Display more meal info here -->
+</div>
+
 
 <%= link_to 'Add Review', new_menu_product_review_path(@menuproduct) %>
 

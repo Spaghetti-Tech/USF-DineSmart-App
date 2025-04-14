@@ -45,4 +45,8 @@ Rails.application.routes.draw do
   resources :menu_products, only: [:show] do
     resources :reviews, only: [:new, :create]
   end
+
+  # Meal route
+  resources :meals, only: [:show] do
+  end
 end
