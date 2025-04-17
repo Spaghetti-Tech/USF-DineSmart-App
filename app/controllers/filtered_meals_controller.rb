@@ -1,5 +1,16 @@
 class FilteredMealsController < ApplicationController
   def index
+    @vibe_messages = [
+    "😋 Bon appétit! May your meal be as awesome as you are.",
+    "🥗 Lettuce celebrate good meals together!",
+    "🧀 You’re grate — have a gouda day!",
+    "🍩 Donut worry, be happy — and enjoy your food!",
+    "☀️ Fuel up and shine bright — you’ve got this!",
+    "🐂 Mooooove over stress — time to feast!",
+    "🌮 You had me at taco. Let’s eat!"
+    ]
+
+    @random_message = @vibe_messages.sample
     @filtered_meals = []
     if params[:commit].present? || params[:restaurant_name].present? || params[:min_price].present?
       @meals = Meal.all.map do |meal|
