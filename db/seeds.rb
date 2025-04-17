@@ -14,7 +14,8 @@ user = User.first!
     Review.create!({
         content: Faker::Lorem.paragraph(sentence_count: 10),
         rating: (1..5).to_a.sample,
-        menu_product: MenuProduct.second!,
+        menu_product: MenuProduct.first!,
         user: user
     })
 end
+
