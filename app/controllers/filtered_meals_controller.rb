@@ -11,6 +11,7 @@ class FilteredMealsController < ApplicationController
     ]
 
     @random_message = @vibe_messages.sample
+
     @filtered_meals = []
     if params[:commit].present? || params[:restaurant_name].present? || params[:min_price].present?
       @meals = Meal.all.map do |meal|

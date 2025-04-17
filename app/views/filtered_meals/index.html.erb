@@ -100,7 +100,7 @@
       border: none;
       border-top: 1px solid #ccc;
     }
-
+    
     .reset-link {
       color: #006747;
       font-weight: 600;
@@ -127,6 +127,10 @@
       </div>
 
       <div class="filter-field">
+        <%= label_tag :min_price, "Min Price" %>
+        <%= number_field_tag :min_price, params[:min_price] %>
+      </div>
+
         <%= label_tag :max_price, "Max Price" %>
         <%= number_field_tag :max_price, params[:max_price] %>
       </div>
