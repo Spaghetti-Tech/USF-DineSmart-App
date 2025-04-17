@@ -38,7 +38,7 @@ namespace :import do
             Meal.create!(
               name: name,
               description: "No description",
-              price: 0.0,
+              price: [6.95, 7.50, 8.99, 9.49, 10.25].sample,
               rating: 0.0,
               serving_size: values[0].to_i,
               calories: values[1].to_i,
