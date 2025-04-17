@@ -18,7 +18,7 @@ module Usfdinesmart
 
     config.autoload_paths << Rails.root.join('lib')
 
-
+    config.active_record.verify_foreign_keys_for_fixtures = false
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
