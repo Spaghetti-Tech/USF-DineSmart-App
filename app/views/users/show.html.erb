@@ -1,6 +1,79 @@
-<h1>Profile</h1>
-<p>Name: <%= current_user.name %></p>
-<p>Email: <%= current_user.email %></p>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Profile</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
-<%= link_to "Edit Profile", edit_user_registration_path %>
-<p><%= link_to "Back to Home", root_path %></p>
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFF6D6;
+      padding: 40px;
+      color: #333;
+    }
+
+    .profile-container {
+      background-color: #ffffff;
+      max-width: 500px;
+      margin: auto;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    h1 {
+      color: #006747;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 12px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #006747;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #004f2d;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: #006747;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="profile-container">
+    <h1>Your Profile</h1>
+    <p><strong>Name:</strong> <%= current_user.name.presence || "Not provided" %></p>
+    <p><strong>Email:</strong> <%= current_user.email %></p>
+
+    <%= link_to "Edit Profile", edit_user_registration_path, class: "btn" %>
+    <%= link_to "← Back to Home", root_path, class: "back-link" %>
+  </div>
+</body>
+</html>
