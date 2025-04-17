@@ -66,6 +66,20 @@
       padding: 20px;
       color: #333;
     }
+
+    table {
+      width: 100%;
+      max-width: 400px;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    td {
+      padding: 6px 12px;
+      border-bottom: 1px solid #ccc;
+      font-size: 14px;
+    }
+
   </style>
 </head>
 
@@ -78,7 +92,17 @@
 
   <div>
     <p> <%= @menuproduct.description %> </p> <br>
-
+    <table style="margin-top: 16px;">
+      <tbody>
+        <% @menuproduct.nutrition_facts.each do |fact| %>
+          <tr>
+            <td><strong><%= fact.name %>:</strong></td>
+            <td><%= fact.value %> <%= fact.unit %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    
     <% if @menuproduct.reviews_count != nil %>
       <p><strong>Rating:</strong> <%= (@menuproduct.average_rating).round(2) %> ⭐</p> <br>
     <% else %>

@@ -60,6 +60,19 @@
       border: none;
       border-top: 1px solid #ccc;
     }
+
+    table {
+      width: 100%;
+      max-width: 500px;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    td {
+      padding: 6px 12px;
+      border-bottom: 1px solid #ccc;
+      font-size: 14px;
+    }
   </style>
 </head>
 
@@ -71,11 +84,26 @@
   <hr>
 
   <div>
-    <p> <%= @meal.description %> </p> <br>
-    <p><strong>Rating:</strong> 0.00 ⭐</p>
-    <p><strong>Calories:</strong> <%= @meal.calories %> kcal</p>
-    <p><strong>Protein:</strong> <%= @meal.protein %> g</p>
-    <p><strong>Sodium:</strong> <%= @meal.sodium %> mg</p>
+    <p><%= @meal.description.presence || "No description available" %></p>
+
+    <h2 style="margin-top: 32px;">Nutrition Facts</h2>
+    <table style="margin-top: 16px;">
+      <tbody>
+        <tr><td><strong>Serving Size:</strong></td><td><%= @meal.serving_size %></td></tr>
+        <tr><td><strong>Calories:</strong></td><td><%= @meal.calories %> kcal</td></tr>
+        <tr><td><strong>Calories from Fat:</strong></td><td><%= @meal.calories_from_fat %></td></tr>
+        <tr><td><strong>Total Fat:</strong></td><td><%= @meal.total_fat %> g</td></tr>
+        <tr><td><strong>Saturated Fat:</strong></td><td><%= @meal.saturated_fat %> g</td></tr>
+        <tr><td><strong>Trans Fat:</strong></td><td><%= @meal.trans_fat %> g</td></tr>
+        <tr><td><strong>Cholesterol:</strong></td><td><%= @meal.cholesterol %> mg</td></tr>
+        <tr><td><strong>Sodium:</strong></td><td><%= @meal.sodium %> mg</td></tr>
+        <tr><td><strong>Carbohydrates:</strong></td><td><%= @meal.carbohydrates %> g</td></tr>
+        <tr><td><strong>Fiber:</strong></td><td><%= @meal.fiber %> g</td></tr>
+        <tr><td><strong>Sugars:</strong></td><td><%= @meal.sugars %> g</td></tr>
+        <tr><td><strong>Protein:</strong></td><td><%= @meal.protein %> g</td></tr>
+      </tbody>
+    </table>
   </div>
+
 </body>
 </html>
