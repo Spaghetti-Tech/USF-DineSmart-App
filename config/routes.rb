@@ -50,4 +50,8 @@ Rails.application.routes.draw do
   get "/menus/bento_sushi", to: "menus#bento_sushi", as: :bento_sushi_menu
   get "/menus/dining_hub", to: "menus#dining_hub", as: :dining_hub_menu
 
+  # Meal route
+  resources :meals, only: [:show] do
+  end
+
 end
