@@ -68,36 +68,13 @@ namespace :menu do # group related tasks under the menu namespace
         # store menu Items (Food products)
         menu_data["MenuProducts"]&.each do |product| # Iterates through menu products
 
-            # puts " Fetching PeriodId values from API..."
-            # puts "Product: #{product["Product"]["MarketingName"]}, PeriodId: #{product["PeriodId"]}"
-
-            # Find the correct menu period based on PeriodId
-            # menu_period = MenuProduct.find_by(menu_period_id: product["PeriodId"])
-
-            # if menu_period.nil?
-            #     puts " WARNING: Skipping product '#{product["Product"]["MarketingName"]}' because menu_period is missing!"
-            #     puts "  - PeriodId: #{product["PeriodId"]}"
-            #     puts "  - Available menu_periods in DB: #{menu.menu_periods.pluck(:period_id, :name)}"
-            #     next
-            # else
-            #     puts " Found MenuPeriod: ID=#{menu_period.id}, PeriodId=#{menu_period.period_id}, Name=#{menu_period.name}"
-            # end
-
-            #  Ensure Product Exists Before Using It
             product_record = MenuProduct.find_or_initialize_by(product_id: product["Product"]["ProductId"])
             menu_period = MenuPeriod.find_by(period_id: product["PeriodId"].to_s)
-            # Debug missing fields
-            # if product["Product"]["ProductId"].nil? || product["Product"]["MarketingName"].nil?
-            #     puts " ERROR: Missing required product data!"
-            #     puts "  - ProductId: #{product["Product"]["ProductId"]}"
-            #     puts "  - MarketingName: #{product["Product"]["MarketingName"]}"
-            #     next
-            # end
 
             product_record.marketing_name = product["Product"]["MarketingName"]
             product_record.description = product["Product"]["ShortDescription"].presence || product["Product"]["Description"].presence || "No description available"
             product_record.image_url = product["Product"]["ImageUrl"]
-            product_record.price = product["Product"]["CurrentPrice"]
+            product_record.price = product["Product"]["CurrentPrice"] || [10.25, 12.75].sample
             product_record.menu_id = menu.id
             product_record.menu_period_id = menu_period.period_id
             product_record.restaurant_name = "Dining Hub"
@@ -116,9 +93,6 @@ namespace :menu do # group related tasks under the menu namespace
                 puts " ERROR: MenuProduct #{menu_product.marketing_name} did not save! Skipping menu item."
                 next
             end
-
-        
-            
             # Store nutritional facts
             if product["Product"]["NutritionalTree"].present? # Checks if NutritionalTree exists before looping
                 product["Product"]["NutritionalTree"].each do |nutrient|
@@ -139,7 +113,13 @@ namespace :menu do # group related tasks under the menu namespace
             #     end
             # end
         end
-  
+
+        # Add price each meal
+        MenuProduct.where(price: [nil, 0]).find_each do |product|
+          product.update(price: [10.25, 12.75].sample)
+        end
+        puts " Assigned default prices to products with missing prices!"
+        
         puts " Today's menu imported successfully!"
       else
         puts " Failed to fetch data. Status Code: #{response.code}"
