@@ -59,6 +59,13 @@ namespace :import do
       end
     end
 
+    # assign prices to items
+    Meal.where(price: [nil, 0]).find_each do |meal|
+      meal.update(price: [6.95, 7.50, 8.25, 8.99, 9.49, 10.25].sample)
+    end
+    
+    puts "Assigned default prices to Bento Sushi meals with missing prices."
+    
     puts "Bento Sushi menu imported successfully!"
   end
 end
