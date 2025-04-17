@@ -1,46 +1,234 @@
-<h1>USF DineSmart</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>USF Campus Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
 
-<% if user_signed_in? %>
-  <h2>Welcome, <%= current_user.name %></h2>
-  <p><%= link_to "Go to Profile", profile_path %></p>
-  <%= link_to 'Sign out', destroy_user_session_path, data: { turbo_method: :delete } %>
-  <p><%= link_to "Filter Meals", filtered_meals_path %></p>
+    body {
+      display: flex;
+      background-color: #ffffff;
+      height: 100vh;
+    }
 
+    .sidebar {
+      width: 240px;
+      background-color: #FFF6D6;
+      padding: 24px 16px;
+    }
 
-  <div class="bg-white">
-    <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
-      <h2 class="text-2xl font-bold tracking-tight text-gray-900">Menu</h2>
-      <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+    .sidebar h3 {
+      margin-bottom: 32px;
+      font-size: 16px;
+      color: #006747;
+    }
 
-      <% @menuproduct.each do |menuproduct|%>
-        <%= link_to menu_product_path(menuproduct) do %>
-          <div class="group relative cursor-pointer">
-            <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
-              <img src=menuproduct.image_url class="h-full w-full object-cover object-center lg:h-full lg:w-full">
-            </div>
-            <div class="mt-4 flex justify-between">
-              <div>
-                <h3 class="text-sm text-gray-700">
-                  <%= menuproduct.marketing_name %>
-                </h3>
-                <p class="mt-1 text-sm text-gray-500">
-                  <%= menuproduct.description %>
-                </p>
-              </div>
-              <p class="text-sm font-medium text-gray-900">
-                $<%= menuproduct.price %>
-              </p>
-            </div>
-          </div>
-        <% end %>
+    .nav-item {
+      font-size: 15px;
+      color: #006747;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      text-decoration: none;
+    }
 
-        <% end %>
-      </div>
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #006747;
+      padding: 12px 24px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .navbar input {
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      width: 320px;
+      background-color: #F6E9B2;
+      outline: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .filter-btn {
+      background-color: #F6E9B2;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #004f2d;
+      text-decoration: none;
+    }
+
+    .icon-btn {
+      background-color: #F6E9B2;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .icon-btn .material-icons {
+      font-size: 22px;
+      color: #004f2d;
+    }
+
+    .btn-label {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .campus-title {
+      text-align: center;
+      padding: 18px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 24px;
+      padding: 0 24px 40px;
+    }
+
+    .card {
+      background-color: #E8FBE6;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #333;
+    }
+
+    .footer-banner {
+      margin-top: auto;
+      background-color: #006747;
+      text-align: center;
+      padding: 20px;
+      color: #F6E9B2;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <% if current_user %>
+    <h3>Hi, <%= current_user.name.presence || current_user.email %>!</h3>
+  <% else %>
+    <h3>Hi, Guest!</h3>
+  <% end %>
+
+  <!-- Reordered links -->
+  <%= link_to "🏠 Home", root_path, class: "nav-item" %>
+  <%= link_to "👤 Account", profile_path, class: "nav-item" %>
+  <%= link_to "⚙️ Settings", edit_user_registration_path, class: "nav-item" %>
+  <%= link_to "↪️ Log Out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "nav-item" %>
+
+  <!-- Rest of the links -->
+  <a href="#" class="nav-item">🔔 Notifications</a>
+  <a href="#" class="nav-item">📦 Order History</a>
+  <a href="#" class="nav-item">❤️ Favorites</a>
+  <a href="#" class="nav-item">📍 Campus Locations</a>
+  <a href="#" class="nav-item">💸 Deals & Promos</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="navbar">
+    <div class="logo">USF Campus Dining</div>
+    <input type="text" placeholder="Search for meals, restaurants...">
+    <div class="nav-right">
+      <%= link_to "Filters", filtered_meals_path, class: "filter-btn" %>
+      <%= link_to new_user_session_path, class: "icon-btn" do %>
+        <span class="material-icons">login</span>
+        <div class="btn-label">Sign-in</div>
+      <% end %>
+      <a href="/cart" class="icon-btn">
+        <span class="material-icons">shopping_cart</span>
+        <div class="btn-label">Cart</div>
+      </a>
     </div>
   </div>
 
+  <div class="campus-title">Tampa Campus 📍</div>
 
-<% else %>
-  <%= link_to 'Sign in', new_user_session_path %>
-<% end %>
+  <div class="grid">
+    <div class="card"><%= image_tag "bento.jpeg" %><p>Bento Sushi</p></div>
+    <div class="card"><%= image_tag "dininghub.png" %><p>Dining Hub</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/Panda_Express_logo.svg/1200px-Panda_Express_logo.svg.png"><p>Panda Express</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4f/Papa_John%27s_Logo.svg/1280px-Papa_John%27s_Logo.svg.png"><p>Papa John's</p></div>
+    <div class="card"><img src="https://1000logos.net/wp-content/uploads/2017/08/Starbucks-Logo-1992.png"><p>Starbucks - Library</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Subway_2016_logo.svg/512px-Subway_2016_logo.svg.png"><p>Subway - Cooper Hall</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/2/2e/Moe%27s_Southwest_Grill_logo.png"><p>Moe’s Southwest Grill</p></div>
+    <div class="card"><img src="https://1000logos.net/wp-content/uploads/2017/08/Starbucks-Logo-1992.png"><p>Starbucks - Pinnacle Hall</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Chick-fil-A_Logo.svg"><p>Chick-fil-a - MSC</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b2/Panera_Bread_logo.svg/2560px-Panera_Bread_logo.svg.png"><p>Panera Bread</p></div>
+    <div class="card"><img src="https://seeklogo.com/images/B/bento-logo-0B34063CE4-seeklogo.com.png"><p>Bento Sushi</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/BurgerFi_logo.svg/2560px-BurgerFi_logo.svg.png"><p>BurgerFi</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Chick-fil-A_Logo.svg"><p>Chick-fil-a - Sessums Mall</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Subway_2016_logo.svg/512px-Subway_2016_logo.svg.png"><p>Subway - MSC</p></div>
+    <div class="card"><img src="https://blenzbowls.com/wp-content/uploads/2022/07/logo.png"><p>Blenz Bowls</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Einstein_Bros._Bagels_logo.png"><p>Einstein Bros Bagels</p></div>
+    <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flip_Kitchen_logo.svg/512px-Flip_Kitchen_logo.svg.png"><p>Flip Kitchen</p></div>
+  </div>
 
+  <div class="footer-banner">
+    Weekly Deals! 🎉
+  </div>
+</div>
+
+</body>
+</html>
