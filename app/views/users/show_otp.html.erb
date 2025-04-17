@@ -1,10 +1,97 @@
-<h2>Enter OTP</h2>
-<%= form_tag verify_user_otp_path, method: :post do %>
-  <div class="field">
-    <%= label_tag :otp_attempt, "OTP Code" %><br />
-    <%= text_field_tag :otp_attempt %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #FFF6D6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .otp-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .otp-container h2 {
+      color: #006747;
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background-color: #F6E9B2;
+      font-size: 14px;
+    }
+
+    .actions input[type="submit"] {
+      background-color: #006747;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .actions input[type="submit"]:hover {
+      background-color: #004f2d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="otp-container">
+    <h2>Enter OTP</h2>
+
+    <%= form_tag verify_user_otp_path, method: :post do %>
+      <div class="field">
+        <%= label_tag :otp_attempt, "OTP Code" %>
+        <%= text_field_tag :otp_attempt, nil, placeholder: "Enter 6-digit code" %>
+      </div>
+      <div class="actions">
+        <%= submit_tag "Verify" %>
+      </div>
+    <% end %>
   </div>
-  <div class="actions">
-    <%= submit_tag "Verify" %>
-  </div>
-<% end %>
+</body>
+</html>

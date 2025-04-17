@@ -11,7 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
-
   create_table "meals", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -76,9 +75,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_09_010229) do
     t.string "name"
     t.string "value"
     t.string "unit"
+    t.string "menu_item"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "menu_product_id", null: false
+    t.integer "menu_product_id"
     t.index ["menu_product_id"], name: "index_nutrition_facts_on_menu_product_id"
   end
 
