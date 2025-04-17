@@ -45,4 +45,9 @@ Rails.application.routes.draw do
   resources :menu_products, only: [:show] do
     resources :reviews, only: [:new, :create]
   end
+
+  # Views for Menu of Dining Hub and Bento Sushi
+  get "/menus/bento_sushi", to: "menus#bento_sushi", as: :bento_sushi_menu
+  get "/menus/dining_hub", to: "menus#dining_hub", as: :dining_hub_menu
+
 end
