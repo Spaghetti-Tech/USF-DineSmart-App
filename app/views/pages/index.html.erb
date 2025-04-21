@@ -141,10 +141,13 @@
       }
 
       .card img {
-        width: 60px;
-        height: 60px;
+        width: 100%;
+        max-width: 100px;
+        max-height: 100px;
+        height: auto;
         object-fit: contain;
-        margin-bottom: 6px;
+        margin: 0 auto 10px auto;
+        display: block;
       }
 
       .card p {
@@ -173,14 +176,15 @@
     <% end %>
 
     <%= link_to "🏠 Home", root_path, class: "nav-item" %>
+    <%= link_to "👤 Account", profile_path, class: "nav-item" %>
+    <%= link_to "⚙️ Settings", edit_user_registration_path, class: "nav-item" %>
+    <%= link_to "↪️ Log Out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "nav-item" %>
     <a href="#" class="nav-item">🔔 Notifications</a>
     <a href="#" class="nav-item">📦 Order History</a>
     <a href="#" class="nav-item">❤️ Favorites</a>
     <a href="#" class="nav-item">📍 Campus Locations</a>
     <a href="#" class="nav-item">💸 Deals & Promos</a>
-    <%= link_to "👤 Account", profile_path, class: "nav-item" %>
-    <%= link_to "⚙️ Settings", edit_user_registration_path, class: "nav-item" %>
-    <%= link_to "↪️ Log Out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "nav-item" %>
+    
   </div>
 
   <!-- MAIN -->
@@ -201,33 +205,36 @@
 
     <div class="grid">
       <!-- Cards remain unchanged -->
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/Panda_Express_logo.svg/1200px-Panda_Express_logo.svg.png"><p>Panda Express</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4f/Papa_John%27s_Logo.svg/1280px-Papa_John%27s_Logo.svg.png"><p>Papa John's</p></div>
-      <div class="card"><img src="https://1000logos.net/wp-content/uploads/2017/08/Starbucks-Logo-1992.png"><p>Starbucks - Library</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Subway_2016_logo.svg/512px-Subway_2016_logo.svg.png"><p>Subway - Cooper Hall</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/2/2e/Moe%27s_Southwest_Grill_logo.png"><p>Moe’s Southwest Grill</p></div>
-      <div class="card"><img src="https://1000logos.net/wp-content/uploads/2017/08/Starbucks-Logo-1992.png"><p>Starbucks - Pinnacle Hall</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Chick-fil-A_Logo.svg"><p>Chick-fil-a - MSC</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b2/Panera_Bread_logo.svg/2560px-Panera_Bread_logo.svg.png"><p>Panera Bread</p></div>
-
       <%= link_to pages_bento_sushi_path do %>
         <div class="card">
-          <img src="https://seeklogo.com/images/B/bento-logo-0B34063CE4-seeklogo.com.png">
+          <%= image_tag "bento_sushi_logo.png", alt: "Bento Sushi Logo" %>
           <p>Bento Sushi</p>
       </div>
-      <% end %>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/BurgerFi_logo.svg/2560px-BurgerFi_logo.svg.png"><p>BurgerFi</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Chick-fil-A_Logo.svg"><p>Chick-fil-a - Sessums Mall</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Subway_2016_logo.svg/512px-Subway_2016_logo.svg.png"><p>Subway - MSC</p></div>
-      <div class="card"><img src="https://blenzbowls.com/wp-content/uploads/2022/07/logo.png"><p>Blenz Bowls</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/6/6b/Einstein_Bros._Bagels_logo.png"><p>Einstein Bros Bagels</p></div>
-      <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flip_Kitchen_logo.svg/512px-Flip_Kitchen_logo.svg.png"><p>Flip Kitchen</p></div>
+
       <%= link_to pages_dining_hub_path do %>
         <div class="card">
-          <img src="">
+          <%= image_tag "dining_hub_logo.jpg", alt: "Dining Hub Logo" %>
           <p>Dining Hub</p>
         </div>
       <% end %>
+      <div class="card"><%= image_tag "panda_express_logo.png", alt: "Panda Express Logo" %><p>Panda Express</p></div>
+      <div class="card"><%= image_tag "papa_johns_logo.png", alt: "Papa John's Logo" %><p>Papa John's</p></div>
+      <div class="card"><%= image_tag "starbucks_coffee_logo.png", alt: "Starbucks Logo" %><p>Starbucks - Library</p></div>
+      <div class="card"><%= image_tag "subway_logo.png", alt: "Subway Logo" %><p>Subway - Cooper Hall</p></div>
+      <div class="card"><%= image_tag "moes_southwest_grill_logo.png", alt: "Moe's Southwest Grill Logo" %><p>Moe’s Southwest Grill</p></div>
+      <div class="card"><%= image_tag "starbucks_coffee_logo.png", alt: "Starbucks Logo" %><p>Starbucks - Pinnacle Hall</p></div>
+      <div class="card"><%= image_tag "chick_fil-a_logo.png", alt: "Chick-fil-a Logo" %><p>Chick-fil-a - MSC</p></div>
+      <div class="card"><%= image_tag "panera_bread_logo.png", alt: "Panera Bread Logo" %><p>Panera Bread</p></div>
+
+
+      <% end %>
+      <div class="card"><%= image_tag "burgerfi_logo.png", alt: "BurgerFi Logo" %><p>BurgerFi</p></div>
+      <div class="card"><%= image_tag "chick_fil-a_logo.png", alt: "Chick-fil-a Logo" %><p>Chick-fil-a - Sessums Mall</p></div>
+      <div class="card"><%= image_tag "subway_logo.png", alt: "Subway Logo" %><p>Subway - MSC</p></div>
+      <div class="card"><%= image_tag "blenz_bowls_logo.jpg", alt: "Blenz Bowls Logo" %><p>Blenz Bowls</p></div>
+      <div class="card"><%= image_tag "einstein_bros_bagels_logo.png", alt: "Einstein Bros Bagels Logo" %><p>Einstein Bros Bagels</p></div>
+      <div class="card"><%= image_tag "flip_kitchen_logo.jpg", alt: "Flip Kitchen Logo" %><p>Flip Kitchen</p></div>
+
     </div>
 
     <div class="footer-banner">
