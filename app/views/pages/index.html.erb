@@ -196,7 +196,57 @@
   <div class="main">
     <div class="navbar">
       <div class="logo">USF DineSmart</div>
-      <input type="text" placeholder="Search for meals, restaurants...">
+      <!-- Fun one-liner banner -->
+      <div class="overflow-hidden h-6 w-full max-w-xs mx-auto relative text-white font-semibold text-sm italic">
+        <div id="banner-text" class="absolute w-full text-center transition-all duration-700 ease-in-out">
+          Powered by campus cravings 🍔✨
+        </div>
+      </div>
+      
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const messages = [
+            "“Powered by campus cravings 🍔✨”",
+            "“Hungry minds need full stomachs 🍜”",
+            "“From sushi to stir fry — it’s all here 🍣🔥”",
+            "“Taste the campus life 🌟”",
+            "“Swipe. Choose. Chow down. 🍽️”",
+            "“Where meals meet mood 🍕❤️”",
+            "“You had me at 'hello'... and 'halal' 😘🥙”",
+            "“Lettuce help you find the best bites 🥬😉”",
+            "“No ramen reason to be hungry 🍜”",
+            "“Sando-wich your classes with good food ❤️”",
+            "“Feeling rice today? 🍚 Let’s roll!”",
+            "“USF’s menu is *pho* real 🍜🔥”",
+            "“Every meal a campus adventure 🚀🥗”",
+            "“More flavor than your group chat 🌶️”",
+            "“Just wing it. 🍗 You deserve a snack break!”",
+            "“Tired? Nacho problem. We got meals 😎”",
+            "“Soup-er delicious meals ahead 🍲✨”",
+            "“Meal planning? Let’s taco ‘bout it 🌮❤️”"
+          ];
+      
+          let index = 0;
+          const banner = document.getElementById("banner-text");
+
+          const animateBanner = () => {
+            banner.classList.add("translate-y-[-150%]", "opacity-0")
+            setTimeout(() => {
+              index = (index + 1) % messages.length;
+              banner.textContent = messages[index];
+              banner.classList.remove("translate-y-[-150%]");
+              banner.classList.add("translate-y-[150%]");
+
+              requestAnimationFrame(() => {
+                banner.classList.remove("opacity-0");
+                banner.classList.add("translate-y-0");
+              });
+            }, 400); // wait for fade-out
+          };
+          setInterval(animateBanner, 4000); // every 4s
+        });
+      </script>
+
       <div class="nav-right">
         <%= link_to "Filters", filtered_meals_path, class: "filter-btn" %>
         <%= link_to new_user_session_path, class: "icon-btn" do %>
