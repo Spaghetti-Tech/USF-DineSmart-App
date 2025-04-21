@@ -212,7 +212,7 @@
       </div>
       
       <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("turbo:load", () => {
           const messages = [
             "“Powered by campus cravings 🍔✨”",
             "“Hungry minds need full stomachs 🍜”",
@@ -237,6 +237,9 @@
           let index = 0;
           const banner = document.getElementById("banner-text");
 
+          if(!banner) return;
+          if (window.bannerInterval) clearInterval(window.bannerInterval);
+
           const animateBanner = () => {
             banner.classList.add("translate-y-[-150%]", "opacity-0")
             setTimeout(() => {
@@ -251,7 +254,7 @@
               });
             }, 400); // wait for fade-out
           };
-          setInterval(animateBanner, 4000); // every 4s
+          window.bannerInterval = setInterval(animateBanner, 4000); // every 4s
         });
       </script>
 
