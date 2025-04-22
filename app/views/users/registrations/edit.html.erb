@@ -162,9 +162,7 @@
         <%= render "users/shared/error_messages", resource: resource %>
       </div>
 
-      <% flash.each do |type, message| %>
-        <div class="flash <%= type %>"><%= message %></div>
-      <% end %>
+
 
       <div class="field">
         <%= f.label :name %>
